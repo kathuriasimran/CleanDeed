@@ -20,13 +20,13 @@ A reviewer can press **Ask AI for a suggestion**. The model sees the cleaned rec
 - **Rejecting real houses.** Claude's first rules removed every price over $5 million. I asked whether $9,999,999 could be real. Prices are now compared with the house itself.
 - **A tick box that saved the wrong price.** On 655 Juniper Way, unticking one record left $159,000 on the screen but saved $150,000. I asked why the box was there, and that exposed the bug. The box is gone, and tests check that what the page shows is what gets saved.
 - **Old prices that stuck.** A later price cut or "Sold" was ignored if the listing kept its old date. All 123 tests passed. It was found after I asked for a test with new data.
-- **The AI helper talked about profit.** It should only judge what is true, but it argued that a higher price "reduces your profit margin". Its instructions now rule that out.
+- **The AI helper talked about profit.** It should only judge what is true, but it argued that a higher price "reduces your profit margin". Telling it not to in its instructions didn't work. The real cause was that the app itself sent it a line about the money left over. That line is no longer sent.
 
 More are listed in [DETAILS.md](DETAILS.md).
 
 ## How I verified the work
 
-- 150 automated tests. GitHub runs them on SQLite and Postgres after every change.
+- 151 automated tests. GitHub runs them on SQLite and Postgres after every change.
 - Results are compared with the challenge's clean reference file.
 - 50 generated files (7,006 rows) with known answers: 0 wrong merges, 0.5% of true pairs missed.
 - 60 deliberately broken files: no crashes, and no duplicate houses or missing prices in the export.
