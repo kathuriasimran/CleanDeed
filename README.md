@@ -2,7 +2,7 @@
 
 Turns messy property files from five sources into one trusted record per house, and shows what was fixed, what was flagged and what a person still needs to decide.
 
-**Live URL:** https://clean-deed.vercel.app
+**Live URL:** https://clean-deed-twnx.vercel.app
 **Track:** 3, Messy Property Data
 **Video walkthrough:** https://drive.google.com/file/d/1EEeydf6kXPwJhM3ojmw7YSMgOtafIdhH/view?usp=sharing
 
@@ -76,7 +76,7 @@ uvicorn app:app --reload           # http://localhost:8000
 ## Tests
 
 ```bash
-pytest                             # 150 tests: cleaning, matching, workflow, web pages
+pytest                             # 151 tests: cleaning, matching, workflow, web pages
 python scripts/evaluate.py         # matching accuracy on generated files with known answers
 ```
 
